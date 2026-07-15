@@ -16,6 +16,11 @@
                         {{ __('Journal Entries') }}
                     </x-nav-link>
                 </div>
+                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                    <x-nav-link :href="route('entries.create')" :active="request()->routeIs('entries.create')">
+                        {{ __('Create New Entry') }}
+                    </x-nav-link>
+                </div>
             </div>
 
             <!-- Settings Dropdown -->

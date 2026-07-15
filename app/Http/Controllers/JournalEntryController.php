@@ -44,7 +44,7 @@ class JournalEntryController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create(JournalEntry $journalEntry)
+    public function create(JournalEntry $entry)
     {
         return view('entries.create');
     }
@@ -68,33 +68,33 @@ class JournalEntryController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(JournalEntry $journalEntry)
+    public function show(JournalEntry $entry)
     {
         abort_unless(
-            $journalEntry->user_id === auth()->id(),
+            $entry->user_id === auth()->id(),
             403
         );
 
-        return view('entries.show', compact('journalEntry'));
+        return view('entries.show', compact('entry'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(JournalEntry $journalEntry)
+    public function edit(JournalEntry $entry)
     {
         abort_unless(
-            $journalEntry->user_id === auth()->id(),
+            $entry->user_id === auth()->id(),
             403
         );
 
-        return view('entries.edit', compact('journalEntry'));
+        return view('entries.edit', compact('entry'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, JournalEntry $journalEntry)
+    public function update(Request $request, JournalEntry $entry)
     {
         $validate = $request->validate([
             'title' => ['required', 'max:255'],
@@ -102,21 +102,28 @@ class JournalEntryController extends Controller
             'mood' => ['required'],
         ]);
 
-        auth()->user()->journalEntries()->create($validate);
+        auth()->user()->journalEntries()->update($validate);
 
         abort_unless(
-            $journalEntry->user_id === auth()->id(),
+            $entry->user_id === auth()->id(),
             403
         );
 
-        return redirect()->route('entries.index');
+        return redirect()->route('entries.show', $entry);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(JournalEntry $journalEntry)
+    public function destroy(JournalEntry $entry)
     {
-        //
+        abort_unless(
+            $entry->user_id === auth()->id(),
+            403
+        );
+
+        $entry->delete();
+
+        return redirect()->back();
     }
 }
