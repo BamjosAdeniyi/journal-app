@@ -17,6 +17,9 @@
                         {{ ucfirst($entry->mood) }}
                         </sp>
                 @endif
+                @if ($entry->mood_emoji)
+                    <span>{{ $entry->mood_emoji }}</span>
+                @endif
                 <div class="mt-2 text-sm text-gray-500">
                     Created {{ $entry->created_at->diffForHumans() }}
                 </div>
