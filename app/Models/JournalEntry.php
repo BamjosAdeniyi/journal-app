@@ -32,15 +32,4 @@ class JournalEntry extends Model
             default => '❓',
         };
     }
-
-    public function getMoodBadgeClassAttribute()
-    {
-        return match ($this->mood) {
-            'happy' => 'border-l-4 border-green-500',
-            'neutral' => 'border-l-4 border-gray-500',
-            'sad' => 'border-l-4 border-blue-500',
-            'excited' => 'border-l-4 border-yellow-500',
-            'stressed' => 'border-l-4 border-red-500',
-        };
-    }
 }

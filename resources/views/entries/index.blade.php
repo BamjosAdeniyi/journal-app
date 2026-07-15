@@ -55,20 +55,28 @@
                 </div>
 
                 @if ($entries->isEmpty())
-                    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-12 text-center">
-                        <h2 class="text-xl font-semibold text-gray-800 mb-2">
-                            No entries yet
-                        </h2>
+                    @if (request('search'))
+                        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-12 text-center">
+                            <h2 class="text-xl font-semibold text-gray-800 mb-2">
+                                No entries match Laravel relationship
+                            </h2>
+                        </div>
+                    @else
+                        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-12 text-center">
+                            <h2 class="text-xl font-semibold text-gray-800 mb-2">
+                                No entries yet
+                            </h2>
 
-                        <p class="text-gray-500 mb-6">
-                            Create your first entry to get started.
-                        </p>
+                            <p class="text-gray-500 mb-6">
+                                Create your first entry to get started.
+                            </p>
 
-                        <a href="{{ route('entries.create') }}"
-                            class="inline-block px-5 py-3 bg-black text-white rounded-xl">
-                            Create First Entry
-                        </a>
-                    </div>
+                            <a href="{{ route('entries.create') }}"
+                                class="inline-block px-5 py-3 bg-black text-white rounded-xl">
+                                Create First Entry
+                            </a>
+                        </div>
+                    @endif
                 @else
                     <div class="space-y-4">
                         @foreach ($entries as $entry)
