@@ -7,15 +7,9 @@
                 </h2>
                 @if ($entry->mood)
                     <span class="inline-block">Mood: </span>
-                    <span
-                        class="mt-2 text-gray-600
-                        {{ $entry->mood === 'happy' ? 'text-green-500' : '' }}
-                        {{ $entry->mood === 'neutral' ? 'text-gray-500' : '' }}
-                        {{ $entry->mood === 'sad' ? 'text-blue-500' : '' }}
-                        {{ $entry->mood === 'excited' ? 'text-yellow-500' : '' }}
-                        {{ $entry->mood === 'stressed' ? 'text-red-500' : '' }}">
+                    <span class="mt-2 text-gray-600">
                         {{ ucfirst($entry->mood) }}
-                        </sp>
+                    </span>
                 @endif
                 @if ($entry->mood_emoji)
                     <span>{{ $entry->mood_emoji }}</span>
