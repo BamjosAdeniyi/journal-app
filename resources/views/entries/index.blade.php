@@ -17,10 +17,12 @@
                     <span class="inline-block w-3 h-3 bg-red-500 rounded-full mr-1 ml-2"></span> Stressed
                 </p>
             </div>
-            <a href="{{ route('entries.create') }}"
-                class="px-5 py-4 bg-black text-white rounded-xl hover:opacity-90 transition">
-                New Entry
-            </a>
+            <div>
+                <a href="{{ route('entries.create') }}"
+                    class="px-5 py-4 bg-black text-white rounded-xl hover:opacity-90 transition">
+                    New Entry
+                </a>
+            </div>
         </div>
     </x-slot>
     <div class="py-6 sm:px-6 lg:px-8">
@@ -72,11 +74,11 @@
                         @foreach ($entries as $entry)
                             <div
                                 class="bg-white rounded-2xl shadow-sm p-6 hover:shadow-md transition border
-                        {{ $entry->mood === 'happy' ? 'border-l-4 border-green-500' : '' }}
-                        {{ $entry->mood === 'neutral' ? 'border-l-4 border-gray-500' : '' }}
-                        {{ $entry->mood === 'sad' ? 'border-l-4 border-blue-500' : '' }}
-                        {{ $entry->mood === 'excited' ? 'border-l-4 border-yellow-500' : '' }}
-                        {{ $entry->mood === 'stressed' ? 'border-l-4 border-red-500' : '' }}">
+                                        {{ $entry->mood === 'happy' ? 'border-l-4 border-green-500' : '' }}
+                                        {{ $entry->mood === 'neutral' ? 'border-l-4 border-gray-500' : '' }}
+                                        {{ $entry->mood === 'sad' ? 'border-l-4 border-blue-500' : '' }}
+                                        {{ $entry->mood === 'excited' ? 'border-l-4 border-yellow-500' : '' }}
+                                        {{ $entry->mood === 'stressed' ? 'border-l-4 border-red-500' : '' }}">
                                 <a href="{{ route('entries.show', $entry) }}">
                                     <h2 class="text-xl font-semibold text-gray-900">
                                         {{ $entry->title }}
