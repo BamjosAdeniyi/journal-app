@@ -102,7 +102,8 @@ class JournalEntryController extends Controller
             'mood' => ['required'],
         ]);
 
-        auth()->user()->journalEntries()->update($validate);
+        // auth()->user()->journalEntries()->update($validate);
+        $entry->update($validate);
 
         abort_unless(
             $entry->user_id === auth()->id(),

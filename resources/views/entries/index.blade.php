@@ -8,6 +8,14 @@
                 <p class="mt-2 text-gray-600">
                     Capture your thoughts and experiences.
                 </p>
+                <p class="mt-2 text-gray-600">
+                    Mood Legend:
+                    <span class="inline-block w-3 h-3 bg-green-500 rounded-full mr-1"></span> Happy
+                    <span class="inline-block w-3 h-3 bg-gray-500 rounded-full mr-1 ml-2"></span> Neutral
+                    <span class="inline-block w-3 h-3 bg-blue-500 rounded-full mr-1 ml-2"></span> Sad
+                    <span class="inline-block w-3 h-3 bg-yellow-500 rounded-full mr-1 ml-2"></span> Excited
+                    <span class="inline-block w-3 h-3 bg-red-500 rounded-full mr-1 ml-2"></span> Stressed
+                </p>
             </div>
             <a href="{{ route('entries.create') }}"
                 class="px-5 py-4 bg-black text-white rounded-xl hover:opacity-90 transition">
@@ -96,9 +104,9 @@
                         @endforeach
                     </div>
                 @endif
-                {{-- <div class="mt-8">
-        {{ $entries->links() }}
-    </div> --}}
+                <div class="mt-8">
+                    {{ $entries->links() }}
+                </div>
             </div>
         </div>
     </div>
