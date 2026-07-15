@@ -1,58 +1,242 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Personal Journal
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+This is a Laravel project I built to better understand authentication, relationships, and multi-user applications in Laravel.
 
-## About Laravel
+The application is a personal journal where users can register, log in, create journal entries, update them, delete them, and view only their own entries.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Project Purpose
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The main goal of this project is learning by practice. It focuses on how Laravel handles user authentication, ownership, and relationships between models.
 
-## Learning Laravel
+The project covers:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- user authentication with Laravel Breeze
+- one-to-many relationships
+- foreign keys and ownership
+- protecting user data
+- searching records
+- sorting records
+- paginating results
+- using factories for generating test data
+- building authenticated CRUD applications
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Features
 
-## Agentic Development
+- User registration
+- User login and logout
+- View personal journal entries
+- Create a new journal entry
+- View a single journal entry
+- Edit an existing journal entry
+- Delete a journal entry
+- Search journal entries
+- Sort journal entries
+- Pagination
+- Mood tracking for journal entries
+- User ownership and access control
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+---
 
-```bash
-composer require laravel/boost --dev
+## Journal Entry Fields
 
-php artisan boost:install
+Each journal entry contains:
+
+- Title
+- Content
+- Mood
+- Created timestamp
+- Updated timestamp
+- User ownership
+
+Supported moods include:
+
+- 😊 Happy
+- 😐 Neutral
+- 😔 Sad
+- 🤩 Excited
+- 😫 Stressed
+
+---
+
+## Tech Stack
+
+- Laravel
+- PHP
+- Laravel Breeze
+- Blade
+- Eloquent ORM
+- SQLite
+- Tailwind CSS
+- Vite
+
+---
+
+## Main Files
+
+- `routes/web.php` - defines the application routes
+- `app/Http/Controllers/JournalEntryController.php` - handles journal entry CRUD operations
+- `app/Models/JournalEntry.php` - represents the journal entry model
+- `app/Models/User.php` - defines the user relationship with journal entries
+- `database/migrations/*create_journal_entries_table.php` - creates the journal entries table
+- `database/factories/JournalEntryFactory.php` - generates test journal data
+- `resources/views/entries/` - contains the journal pages
+- `resources/views/layouts/` - contains Breeze layout files
+
+---
+
+## Database Relationships
+
+This project introduces Laravel relationships.
+
+A user can have many journal entries:
+
+```php
+$user->journalEntries();
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+A journal entry belongs to a single user:
 
-## Contributing
+```php
+$entry->user();
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+This relationship automatically handles ownership and data access throughout the application.
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Getting Started
 
-## Security Vulnerabilities
+Clone the project and install dependencies:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+composer install
+npm install
+```
 
-## License
+Create your environment file:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+Run the database migrations:
+
+```bash
+php artisan migrate
+```
+
+Start the development server:
+
+```bash
+php artisan serve
+```
+
+In a separate terminal, start Vite:
+
+```bash
+npm run dev
+```
+
+Then visit:
+
+```text
+http://127.0.0.1:8000
+```
+
+---
+
+## Creating a User
+
+Register a new account from:
+
+```text
+http://127.0.0.1:8000/register
+```
+
+Once logged in, users can create and manage their own journal entries.
+
+---
+
+## Generating Test Data
+
+This project uses Laravel Factories to generate realistic test data.
+
+Open Tinker:
+
+```bash
+php artisan tinker
+```
+
+Generate entries for a user:
+
+```php
+$user = App\Models\User::first();
+
+$user->journalEntries()->createMany(
+    App\Models\JournalEntry::factory()
+        ->count(100)
+        ->make()
+        ->toArray()
+);
+```
+
+This creates 100 journal entries belonging to the selected user.
+
+---
+
+## What I Practiced
+
+Through this project, I practiced several important Laravel concepts.
+
+### Authentication
+
+- User registration
+- User login and logout
+- Protected routes
+- Session management
+
+### Relationships
+
+- One-to-many relationships
+- Foreign keys
+- Model ownership
+
+### CRUD Operations
+
+- **Create** - creating new journal entries
+- **Read** - viewing journal entries
+- **Update** - editing existing entries
+- **Delete** - removing entries
+
+### Data Retrieval
+
+- Searching entries
+- Sorting entries
+- Pagination
+- Query string preservation
+
+### Authorization
+
+- Restricting users to their own entries
+- Preventing unauthorized access to other users' data
+
+---
+
+## Learning Outcome
+
+This project serves as a hands-on introduction to building authenticated, database-backed, multi-user Laravel applications and provides a strong foundation for more advanced concepts such as:
+
+- Policies
+- Middleware
+- Notifications
+- Queues
+- Roles and Permissions
+- SaaS Applications
+- API Development
+
+---
