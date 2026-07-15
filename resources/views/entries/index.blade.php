@@ -82,6 +82,7 @@
                                 <a href="{{ route('entries.show', $entry) }}">
                                     <h2 class="text-xl font-semibold text-gray-900">
                                         {{ $entry->title }}
+                                        {{ $entry->mood_emoji }}
                                     </h2>
 
                                     <p class="text-gray-600 mt-2">
